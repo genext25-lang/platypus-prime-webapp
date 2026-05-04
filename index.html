@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="theme-color" content="#1a0033">
+
+    <title>Platypus Prime: Эволюция</title>
+
+    
+
+    <!-- Подключаем Telegram Web App SDK -->
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    
+
+    <!-- Наши стили -->
+
+    <link rel="stylesheet" href="css/main.css">
+
+    <link rel="stylesheet" href="css/animations.css">
+
+    <link rel="stylesheet" href="css/components.css">
+
+</head>
+
+<body>
+
+    <!-- Загрузочный экран -->
+
+    <div id="loading-screen" class="fullscreen">
+
+        <div class="loading-content">
+
+            <div class="hero-icon">🦸‍♂️</div>
+
+            <div class="loading-bar">
+
+                <div class="loading-progress"></div>
+
+            </div>
+
+            <p>Загрузка игры...</p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Основной игровой экран -->
+
+    <div id="game-screen" class="fullscreen hidden">
+
+        <!-- Шапка с ресурсами -->
+
+        <header class="game-header">
+
+            <div class="resource-bar">
+
+                <div class="resource" id="dna-display">
+
+                    <span class="icon">🧬</span>
+
+                    <span class="count" id="dna-count">0</span>
+
+                </div>
+
+                <div class="resource" id="energy-display">
+
+                    <span class="icon">⚡</span>
+
+                    <span class="count" id="energy-count">0</span>
+
+                </div>
+
+                <div class="resource" id="stars-display">
+
+                    <span class="icon">⭐</span>
+
+                    <span class="count" id="stars-count">0</span>
+
+                </div>
+
+            </div>
+
+            <!-- Прогресс-бар уровня -->
+
+            <div class="level-bar">
+
+                <span class="level-text">Ур. <span id="level-number">1</span></span>
+
+                <div class="exp-bar">
+
+                    <div class="exp-fill" id="exp-fill"></div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- Основная игровая область -->
+
+        <main class="game-main" id="game-main">
+
+            <!-- Экран героя (основной) -->
+
+            <section id="hero-screen" class="game-section">
+
+                <div class="hero-container">
+
+                    <div id="hero-character" class="hero-idle">
+
+                        <!-- CSS анимация утконоса -->
+
+                        <div class="platypus-body">
+
+                            <div class="platypus-head">
+
+                                <div class="platypus-beak"></div>
+
+                                <div class="platypus-eyes">
+
+                                    <div class="eye left"></div>
+
+                                    <div class="eye right"></div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="platypus-torso">
+
+                                <div class="platypus-cape"></div>
+
+                            </div>
+
+                            <div class="platypus-tail"></div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="click-effect" id="click-effect">+1 🧬</div>
+
+                </div>
+
+                
+
+                <!-- Быстрые действия -->
+
+                <div class="quick-actions">
+
+                    <button class="action-btn" onclick="collectDNA()">
+
+                        <span class="btn-icon">🧬</span>
+
+                        Собрать ДНК
+
+                    </button>
+
+                    <button class="action-btn" onclick="openMissions()">
+
+                        <span class="btn-icon">⚔️</span>
+
+                        Миссии
+
+                    </button>
+
+                    <button class="action-btn" onclick="openEvolution()">
+
+                        <span class="btn-icon">🧬</span>
+
+                        Эволюция
+
+                    </button>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- Экран миссий -->
+
+            <section id="missions-screen" class="game-section hidden">
+
+                <h2 class="section-title">📍 Зоны заражения</h2>
+
+                <div class="districts-container" id="districts-container">
+
+                    <!-- Генерируется динамически -->
+
+                </div>
+
+                <button class="back-btn" onclick="showScreen('hero-screen')">🔙 Назад</button>
+
+            </section>
+
+
+
+            <!-- Экран эволюции -->
+
+            <section id="evolution-screen" class="game-section hidden">
+
+                <h2 class="section-title">🧬 Генетическая лаборатория</h2>
+
+                <div class="evolution-lab">
+
+                    <div class="dna-helix-animation"></div>
+
+                    <div class="evolution-info">
+
+                        <p>ДНК для синтеза: <span id="lab-dna">0</span></p>
+
+                        <p>Стоимость мутации: 50 🧬</p>
+
+                    </div>
+
+                    <button class="primary-btn" onclick="synthesizeMutation()">
+
+                        🧬 Синтезировать мутацию
+
+                    </button>
+
+                </div>
+
+                <div class="mutations-list" id="mutations-list">
+
+                    <h3>Ваши мутации:</h3>
+
+                    <!-- Список мутаций -->
+
+                </div>
+
+                <button class="back-btn" onclick="showScreen('hero-screen')">🔙 Назад</button>
+
+            </section>
+
+
+
+            <!-- Экран босса -->
+
+            <section id="boss-screen" class="game-section hidden">
+
+                <h2 class="section-title">🎮 Мировой Босс</h2>
+
+                <div class="boss-container" id="boss-container">
+
+                    <!-- Информация о боссе -->
+
+                </div>
+
+                <button class="back-btn" onclick="showScreen('hero-screen')">🔙 Назад</button>
+
+            </section>
+
+        </main>
+
+
+
+        <!-- Нижняя навигация -->
+
+        <nav class="bottom-nav">
+
+            <button class="nav-btn active" onclick="showScreen('hero-screen')">
+
+                <span class="nav-icon">🦸</span>
+
+                <span>Герой</span>
+
+            </button>
+
+            <button class="nav-btn" onclick="showScreen('missions-screen')">
+
+                <span class="nav-icon">⚔️</span>
+
+                <span>Миссии</span>
+
+            </button>
+
+            <button class="nav-btn" onclick="showScreen('evolution-screen')">
+
+                <span class="nav-icon">🧬</span>
+
+                <span>Эволюция</span>
+
+            </button>
+
+            <button class="nav-btn" onclick="showScreen('boss-screen')">
+
+                <span class="nav-icon">👾</span>
+
+                <span>Босс</span>
+
+            </button>
+
+        </nav>
+
+    </div>
+
+
+
+    <!-- Модальные окна -->
+
+    <div id="modal-overlay" class="modal-overlay hidden">
+
+        <div id="modal-content" class="modal-content glass-panel">
+
+            <!-- Контент модального окна -->
+
+        </div>
+
+    </div>
+
+
+
+    <!-- Уведомления -->
+
+    <div id="notifications" class="notifications-container"></div>
+
+
+
+    <!-- Подключаем скрипты -->
+
+    <script src="js/config.js"></script>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/game.js"></script>
+
+    <script src="js/ui.js"></script>
+
+    <script src="js/animations.js"></script>
+
+    <script src="js/main.js"></script>
+
+</body>
+
+</html>

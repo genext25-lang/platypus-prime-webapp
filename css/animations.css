@@ -1,0 +1,415 @@
+/* ========== АНИМАЦИЯ УТКОНОСА ========== */
+
+.platypus-body {
+
+    position: relative;
+
+    width: 150px;
+
+    height: 200px;
+
+}
+
+
+
+.platypus-head {
+
+    position: absolute;
+
+    top: 0;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 80px;
+
+    height: 70px;
+
+    background: linear-gradient(135deg, #8B5A2B, #654321);
+
+    border-radius: 50% 50% 40% 40%;
+
+    animation: head-bob 2s ease-in-out infinite;
+
+}
+
+
+
+.platypus-beak {
+
+    position: absolute;
+
+    bottom: -20px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 60px;
+
+    height: 30px;
+
+    background: linear-gradient(to bottom, #FFD700, #FFA500);
+
+    border-radius: 0 0 30px 30px;
+
+    clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+
+}
+
+
+
+.platypus-eyes .eye {
+
+    position: absolute;
+
+    width: 12px;
+
+    height: 12px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    top: 20px;
+
+}
+
+
+
+.eye.left { left: 15px; }
+
+.eye.right { right: 15px; }
+
+
+
+.platypus-torso {
+
+    position: absolute;
+
+    top: 60px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 90px;
+
+    height: 80px;
+
+    background: linear-gradient(135deg, #6B4226, #8B5A2B);
+
+    border-radius: 40% 40% 50% 50%;
+
+}
+
+
+
+.platypus-cape {
+
+    position: absolute;
+
+    top: 10px;
+
+    left: -20px;
+
+    width: 130px;
+
+    height: 100px;
+
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+
+    border-radius: 0 20px 20px 0;
+
+    z-index: -1;
+
+    animation: cape-flutter 3s ease-in-out infinite;
+
+    transform-origin: left center;
+
+}
+
+
+
+.platypus-tail {
+
+    position: absolute;
+
+    bottom: 20px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 60px;
+
+    height: 40px;
+
+    background: linear-gradient(135deg, #654321, #8B5A2B);
+
+    border-radius: 0 0 20px 20px;
+
+    animation: tail-wag 1s ease-in-out infinite;
+
+}
+
+
+
+/* Анимация idle */
+
+.hero-idle {
+
+    animation: float 3s ease-in-out infinite;
+
+}
+
+
+
+.hero-attack {
+
+    animation: attack 0.5s ease-in-out;
+
+}
+
+
+
+.hero-hurt {
+
+    animation: hurt 0.3s ease-in-out;
+
+}
+
+
+
+@keyframes head-bob {
+
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+
+    50% { transform: translateX(-50%) translateY(-5px); }
+
+}
+
+
+
+@keyframes cape-flutter {
+
+    0%, 100% { transform: rotate(-5deg); }
+
+    50% { transform: rotate(5deg); }
+
+}
+
+
+
+@keyframes tail-wag {
+
+    0%, 100% { transform: translateX(-50%) rotate(0deg); }
+
+    25% { transform: translateX(-50%) rotate(-10deg); }
+
+    75% { transform: translateX(-50%) rotate(10deg); }
+
+}
+
+
+
+@keyframes float {
+
+    0%, 100% { transform: translateY(0px); }
+
+    50% { transform: translateY(-15px); }
+
+}
+
+
+
+@keyframes attack {
+
+    0% { transform: translateX(0) scale(1); }
+
+    50% { transform: translateX(20px) scale(1.2); }
+
+    100% { transform: translateX(0) scale(1); }
+
+}
+
+
+
+@keyframes hurt {
+
+    0%, 100% { transform: translateX(0); }
+
+    25% { transform: translateX(-10px); }
+
+    75% { transform: translateX(10px); }
+
+}
+
+
+
+/* ========== АНИМАЦИЯ ДНК СПИРАЛИ ========== */
+
+.dna-helix-animation {
+
+    width: 100px;
+
+    height: 200px;
+
+    margin: 20px auto;
+
+    position: relative;
+
+    animation: dna-rotate 4s linear infinite;
+
+    transform-style: preserve-3d;
+
+}
+
+
+
+@keyframes dna-rotate {
+
+    from { transform: rotateY(0deg); }
+
+    to { transform: rotateY(360deg); }
+
+}
+
+
+
+/* ========== АНИМАЦИЯ БОССА ========== */
+
+.boss-appear {
+
+    animation: boss-appear 1s ease-out;
+
+}
+
+
+
+@keyframes boss-appear {
+
+    from { 
+
+        transform: scale(0) rotate(180deg);
+
+        opacity: 0;
+
+    }
+
+    to { 
+
+        transform: scale(1) rotate(0deg);
+
+        opacity: 1;
+
+    }
+
+}
+
+
+
+.boss-damage {
+
+    animation: boss-flash 0.3s ease-in-out;
+
+}
+
+
+
+@keyframes boss-flash {
+
+    0%, 100% { filter: brightness(1); }
+
+    50% { filter: brightness(2) saturate(2); }
+
+}
+
+
+
+/* ========== ЭФФЕКТЫ ЧАСТИЦ ========== */
+
+.particle {
+
+    position: absolute;
+
+    pointer-events: none;
+
+    animation: particle-float 1s ease-out forwards;
+
+}
+
+
+
+@keyframes particle-float {
+
+    0% { 
+
+        transform: translate(0, 0) scale(1);
+
+        opacity: 1;
+
+    }
+
+    100% { 
+
+        transform: translate(var(--x), var(--y)) scale(0);
+
+        opacity: 0;
+
+    }
+
+}
+
+
+
+/* ========== ПУЛЬСАЦИЯ КНОПОК ========== */
+
+.pulse {
+
+    animation: pulse 2s ease-in-out infinite;
+
+}
+
+
+
+@keyframes pulse {
+
+    0%, 100% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.4); }
+
+    50% { box-shadow: 0 0 20px 10px rgba(0, 255, 255, 0); }
+
+}
+
+
+
+/* ========== МЕРЦАНИЕ ========== */
+
+.shimmer {
+
+    background: linear-gradient(
+
+        90deg,
+
+        transparent 0%,
+
+        rgba(255, 255, 255, 0.2) 50%,
+
+        transparent 100%
+
+    );
+
+    animation: shimmer 2s infinite;
+
+}
+
+
+
+@keyframes shimmer {
+
+    0% { transform: translateX(-100%); }
+
+    100% { transform: translateX(100%); }
+
+}
